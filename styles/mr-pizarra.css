@@ -112,7 +112,9 @@
 .mrp-item { position: absolute; pointer-events: auto; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; }
 .mrp-item:focus-visible { outline: none; }
 .mrp-item:focus-visible .mrp-lift { outline: 3px solid #4a90e2; outline-offset: 5px; }
-.mrp-lift { position: relative; transform-origin: 50% 50%; filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.45)); transition: filter 0.15s; }
+/* backface-visibility: capa propia por pieza. Sin ella, Chrome con GPU deja sin pintar el texto de algunas (girada + filtro dentro de un lienzo escalado).
+   No usar will-change aquí: fija la rasterización y el texto pierde nitidez al acercar. */
+.mrp-lift { position: relative; transform-origin: 50% 50%; filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.45)); transition: filter 0.15s; backface-visibility: hidden; }
 .mrp-item:hover .mrp-lift { filter: drop-shadow(3px 7px 7px rgba(0, 0, 0, 0.5)); }
 .mrp-moving .mrp-selected { cursor: grabbing; }
 .mrp-moving .mrp-selected .mrp-lift { filter: drop-shadow(7px 15px 10px rgba(0, 0, 0, 0.5)); }

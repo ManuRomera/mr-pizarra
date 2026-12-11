@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.5.1 · El texto se pinta siempre
+
+- **Corregido:** en pizarras con muchas piezas, Chrome (con aceleración por GPU) podía dejar sin pintar el texto de algunos recortes y fichas, que solo aparecía al pasar el ratón. Cada pieza va ahora en su propia capa de dibujo; la sombra se mantiene. Gracias por el informe, tan bien medido.
+
 ## 0.5.0 · Capas de revelación, caminos de personaje y caja de elementos
 
 - **Etiquetas de estado fuera del nombre:** oculta, privada, sin vincular, visible para todos y capa pasan a ser **iconos redondos en la esquina inferior derecha** de la pieza (con tooltip), ya no tapan el nombre ni el pie de foto.
